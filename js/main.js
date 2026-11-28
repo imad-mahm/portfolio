@@ -8,7 +8,7 @@
   const EMAIL = "imadmahm333@gmail.com";
   const PHONE = "+961 71 319 531";
   const GITHUB = "https://github.com/imad-mahm";
-  const RESUME = "resume_swe.pdf";
+  const RESUME = "Imad%20Mahmoud%20CV.pdf";
 
   /* ==========================================================
      Small utilities

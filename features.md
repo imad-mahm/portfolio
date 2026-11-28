@@ -518,7 +518,7 @@ Every animation below is **switched off or made instant** for visitors who ask t
 | `js/secrets.js` | The game secrets (Hollow Knight, Dark Souls, GTA, ULTRAKILL) unlocked from the right-click menu |
 | `js/main.js` | Boot, theme, nav, filters, tooltips, terminal (file system, commands, easter eggs, snake), palette, git graph, metrics, language bar, live path, k-means |
 | `js/graph.js` | The entity graph: force simulation, rendering, drag, keyboard, panel |
-| `resume_swe.pdf` | Résumé (downloaded as `Imad-Mahmoud-Resume.pdf`) |
+| `Imad Mahmoud CV.pdf` | Résumé (downloaded as `Imad-Mahmoud-Resume.pdf`) |
 | `assets/img/profile.png` | Portrait |
 | `legacy/` | The previous portfolio, kept intact and linked from the status bar |
 | `.impeccable/` | Local design-tool state (git-ignored) |
