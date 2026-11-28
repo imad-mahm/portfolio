@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width= device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Imad Mahmoud | Portfolio</title>
+    <link rel="stylesheet" href="portfolio.css" />
+  </head>
+  <body>
+    <div id="nav">
+      <a href="#home" class="nav-buttons">Home</a>
+      <a href="#about" class="nav-buttons">About</a>
+      <a href="#skills" class="nav-buttons">Skills</a>
+      <a href="#projects" class="nav-buttons">Projects</a>
+    </div>
+    <section class="odd-section" id="home">
+      <div id="welcome">
+        <img src="assets/profile.png" id="profile" alt="pic of me" />
+        <p id="wave">👋</p>
+      </div>
+      <div id="helloworld-containor">
+        <h1
+          id="helloworld"
+          style="font-family: 'Courier New', Courier, monospace"
+        >
+          H
+        </h1>
+      </div>
+      <h1 id="name"></h1>
+    </section>
+    <section class="even-section" id="about">
+      <img src="assets/about_icon.png" class="icon" alt="About me!" />
+      <h2 class="sec-titles">About Me:</h2>
+      <p style="width: 100%" class="description">
+        I am a <b>Computer Science</b> student at the
+        <b>Lebanese American University</b>. I am passionate about coding and I
+        am always eager to learn more about the latest technologies. My hobbies
+        include going to the gym, reading, and solving puzzles.
+      </p>
+    </section>
+    <section class="odd-section" id="skills">
+      <img src="assets/cool_icon.png" class="icon" alt="Skillz!" />
+      <h2 class="sec-titles">Skills:</h2>
+      <p class="description">
+        I am familiar with data structures and algorithms, and I have a good
+        grasp of object-oriented programming. I am also experienced in many
+        programming languages including:
+      </p>
+      <div class="langs">
+        <div>
+          <img class="lang-icon" src="assets/Java.png" alt="Java" />
+          <h3>Java</h3>
+        </div>
+        <div>
+          <img class="lang-icon" src="assets/Python.png" alt="Python" />
+          <h3>Python</h3>
+        </div>
+        <div>
+          <img class="lang-icon" src="assets/JavaScript.png" alt="JavaScript" />
+          <h3>JavaScript</h3>
+        </div>
+        <div>
+          <img class="lang-icon" src="assets/React.png" alt="React" />
+          <h3>React</h3>
+        </div>
+        <div>
+          <img class="lang-icon" src="assets/HTML.png" alt="HTML" />
+          <h3>HTML</h3>
+        </div>
+        <div>
+          <img class="lang-icon" src="assets/CSS.png" alt="CSS" />
+          <h3>CSS</h3>
+        </div>
+        <div>
+          <img class="lang-icon" src="assets/C.png" alt="C" />
+          <h3>C</h3>
+        </div>
+        <div>
+          <img class="lang-icon" src="assets/C++.png" alt="C++" />
+          <h3>C++</h3>
+        </div>
+        <div>
+          <img class="lang-icon" src="assets/MySQL.png" alt="MySQL" />
+          <h3>MySQL</h3>
+        </div>
+      </div>
+    </section>
+    <section class="even-section" id="projects">
+      <img src="assets/rocket_icon.png" class="icon" alt="Projects!" />
+      <h2 class="sec-titles">Projects:</h2>
+      <p class="description">
+        Here is a list of the projects I have worked on:
+      </p>
+      <div class="project">
+        <img
+          class="screenshot"
+          src="assets/tictactoe.png"
+          alt="image of my first project, a tictactoe game website"
+        />
+        <div class="project-desc">
+          <p>
+            <b style="font-size: 1.2em">Tic Tac Toe Game (assisted): <br /> </b>
+            Website built using <i>HTML, CSS, </i>and<i> JavaScript</i>. This
+            was my first actual project. This project was a simple game of Tic
+            Tac Toe where two players can play against each other, or one person
+            can play against a bot that uses a minmax algorithm to find the best
+            moves. This project helped me understand CSS classes and HTML grid
+            display better
+          </p>
+          <a
+            href="https://imad-mahm.github.io/tictactoe"
+            target="_blank"
+            class="links"
+            >Try It Out</a
+          >
+          <a
+            href="https://github.com/imad-mahm/tictactoe"
+            target="_blank"
+            class="links"
+            >Source Code</a
+          >
+        </div>
+      </div>
+      <div class="project">
+        <img
+          class="screenshot"
+          src="assets/hangman.png"
+          alt="image of my second project, a hangman game website"
+        />
+        <div class="project-desc">
+          <p>
+            <b style="font-size: 1.2em">Hangman Game: <br /></b> Website built
+            using <i>HTML, CSS, </i> and <i>JavaScript</i>. This project helped
+            me hone my web developement skills, and understand changing images,
+            timeouts, and input boxes and buttons relations. This project was a
+            simple Hangman game where the player inputs a single letter only
+            into the input box, and the game checks if the letter exists in the
+            randomly chosen word from a predefined word list.
+          </p>
+          <a
+            href="https://imad-mahm.github.io/Hangman"
+            target="_blank"
+            class="links"
+            >Try It Out</a
+          >
+          <a
+            href="https://github.com/imad-mahm/Hangman"
+            target="_blank"
+            class="links"
+            >Source Code</a
+          >
+        </div>
+      </div>
+    </section>
+    <script src="portfolio.js"></script>
+  </body>
+</html>

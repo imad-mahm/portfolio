@@ -1,157 +1,795 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta content="width= device-width, initial-scale=1.0" />
-    <title>Imad Mahmoud | Portfolio</title>
-    <link rel="stylesheet" href="portfolio.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imad Mahmoud · Software Engineer & Data Science Student</title>
+    <meta
+      name="description"
+      content="Imad Mahmoud: software engineer and M.S. Data Science student at LAU, Beirut. Backend-heavy systems, LLM-based analysis, and full-stack apps for real clients."
+    />
+    <meta name="theme-color" content="#0a0b0d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Imad Mahmoud · Software Engineer &amp; Data Science Student" />
+    <meta property="og:description" content="Backend-heavy systems, LLM-based analysis, and full-stack apps for real clients." />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0b0d'/><path d='M8 11l5 5-5 5' stroke='%2334d399' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M16 22h8' stroke='%23ececee' stroke-width='2.6' stroke-linecap='round'/></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      try {
+        if (sessionStorage.getItem("booted") || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          document.documentElement.classList.add("no-boot");
+      } catch (_) {
+        document.documentElement.classList.add("no-boot");
+      }
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (_) {}
+    </script>
   </head>
   <body>
-    <div id="nav">
-      <a href="#home" class="nav-buttons">Home</a>
-      <a href="#about" class="nav-buttons">About</a>
-      <a href="#skills" class="nav-buttons">Skills</a>
-      <a href="#projects" class="nav-buttons">Projects</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- boot sequence: once per session, skippable, never for reduced motion -->
+    <div class="boot" id="boot" aria-hidden="true">
+      <pre class="boot__log" id="boot-log"></pre>
+      <p class="boot__skip">press any key to skip</p>
     </div>
-    <section class="odd-section" id="home">
-      <div id="welcome">
-        <img src="assets/profile.png" id="profile" alt="pic of me" />
-        <p id="wave">👋</p>
-      </div>
-      <div id="helloworld-containor">
-        <h1
-          id="helloworld"
-          style="font-family: 'Courier New', Courier, monospace"
-        >
-          H
-        </h1>
-      </div>
-      <h1 id="name"></h1>
-    </section>
-    <section class="even-section" id="about">
-      <img src="assets/about_icon.png" class="icon" alt="About me!" />
-      <h2 class="sec-titles">About Me:</h2>
-      <p style="width: 100%" class="description">
-        I am a <b>Computer Science</b> student at the
-        <b>Lebanese American University</b>. I am passionate about coding and I
-        am always eager to learn more about the latest technologies. My hobbies
-        include going to the gym, reading, and solving puzzles.
-      </p>
-    </section>
-    <section class="odd-section" id="skills">
-      <img src="assets/cool_icon.png" class="icon" alt="Skillz!" />
-      <h2 class="sec-titles">Skills:</h2>
-      <p class="description">
-        I am familiar with data structures and algorithms, and I have a good
-        grasp of object-oriented programming. I am also experienced in many
-        programming languages including:
-      </p>
-      <div class="langs">
-        <div>
-          <img class="lang-icon" src="assets/Java.png" alt="Java" />
-          <h3>Java</h3>
-        </div>
-        <div>
-          <img class="lang-icon" src="assets/Python.png" alt="Python" />
-          <h3>Python</h3>
-        </div>
-        <div>
-          <img class="lang-icon" src="assets/JavaScript.png" alt="JavaScript" />
-          <h3>JavaScript</h3>
-        </div>
-        <div>
-          <img class="lang-icon" src="assets/React.png" alt="React" />
-          <h3>React</h3>
-        </div>
-        <div>
-          <img class="lang-icon" src="assets/HTML.png" alt="HTML" />
-          <h3>HTML</h3>
-        </div>
-        <div>
-          <img class="lang-icon" src="assets/CSS.png" alt="CSS" />
-          <h3>CSS</h3>
-        </div>
-        <div>
-          <img class="lang-icon" src="assets/C.png" alt="C" />
-          <h3>C</h3>
-        </div>
-        <div>
-          <img class="lang-icon" src="assets/C++.png" alt="C++" />
-          <h3>C++</h3>
-        </div>
-        <div>
-          <img class="lang-icon" src="assets/MySQL.png" alt="MySQL" />
-          <h3>MySQL</h3>
+
+    <!-- ================= NAV ================= -->
+    <header class="nav" id="nav">
+      <div class="container nav__inner">
+        <a href="#top" class="nav__logo" aria-label="Imad Mahmoud, home"><span class="prompt">~/</span>imad<span class="nav__path" id="nav-path" aria-hidden="true"></span></a>
+        <nav aria-label="Primary">
+          <ul class="nav__links" id="nav-links">
+            <li><a href="#about">about</a></li>
+            <li><a href="#experience">experience</a></li>
+            <li><a href="#projects">projects</a></li>
+            <li><a href="#stack">stack</a></li>
+            <li><a href="#contact">contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav__actions">
+          <button class="kbd-btn" id="palette-open" aria-label="Open command palette">
+            <svg class="kbd-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd class="kbd" data-mod>⌘</kbd><kbd class="kbd">K</kbd>
+          </button>
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <button class="icon-btn nav__menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
         </div>
       </div>
-    </section>
-    <section class="even-section" id="projects">
-      <img src="assets/rocket_icon.png" class="icon" alt="Projects!" />
-      <h2 class="sec-titles">Projects:</h2>
-      <p class="description">
-        Here is a list of the projects I have worked on:
-      </p>
-      <div class="project">
-        <img
-          class="screenshot"
-          src="assets/tictactoe.png"
-          alt="image of my first project, a tictactoe game website"
-        />
-        <div class="project-desc">
-          <p>
-            <b style="font-size: 1.2em">Tic Tac Toe Game (assisted): <br /> </b>
-            Website built using <i>HTML, CSS, </i>and<i> JavaScript</i>. This
-            was my first actual project. This project was a simple game of Tic
-            Tac Toe where two players can play against each other, or one person
-            can play against a bot that uses a minmax algorithm to find the best
-            moves. This project helped me understand CSS classes and HTML grid
-            display better
+    </header>
+
+    <main id="main">
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="top">
+        <div class="container hero__inner">
+          <h1 class="hero__title">
+            I build software<br />
+            &amp; learn from <span class="hero__accent">data.</span>
+          </h1>
+          <p class="hero__lead">
+            I'm <strong>Imad Mahmoud</strong>, a software engineer and M.S. Data
+            Science student at LAU. I build backend-heavy systems end to end,
+            and I test and measure my work before calling it done.
           </p>
-          <a
-            href="https://imad-mahm.github.io/tictactoe"
-            target="_blank"
-            class="links"
-            >Try It Out</a
-          >
-          <a
-            href="https://github.com/imad-mahm/tictactoe"
-            target="_blank"
-            class="links"
-            >Source Code</a
-          >
-        </div>
-      </div>
-      <div class="project">
-        <img
-          class="screenshot"
-          src="assets/hangman.png"
-          alt="image of my second project, a hangman game website"
-        />
-        <div class="project-desc">
-          <p>
-            <b style="font-size: 1.2em">Hangman Game: <br /></b> Website built
-            using <i>HTML, CSS, </i> and <i>JavaScript</i>. This project helped
-            me hone my web developement skills, and understand changing images,
-            timeouts, and input boxes and buttons relations. This project was a
-            simple Hangman game where the player inputs a single letter only
-            into the input box, and the game checks if the letter exists in the
-            randomly chosen word from a predefined word list.
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">
+              View projects
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__icon"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a href="resume_swe.pdf" class="btn btn--ghost" download="Imad-Mahmoud-Resume.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="btn__icon"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+              Résumé.pdf
+            </a>
+          </div>
+
+          <!-- interactive terminal -->
+          <div class="window terminal" id="terminal">
+            <div class="window__bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window__title">imad@beirut: ~</span>
+              <span class="window__hint"><span class="hint-fine">type <code>help</code></span><span class="hint-touch">tap to type</span></span>
+            </div>
+            <div class="terminal__body">
+              <div class="t-out"></div>
+              <form class="terminal__input" autocomplete="off">
+                <label for="terminal-cmd" class="t-ps"></label>
+                <span class="t-field"><span class="t-before"></span><span class="t-cursor"> </span><span class="t-after"></span><input id="terminal-cmd" class="t-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Terminal command. Type help for a list of commands, Escape to leave." /></span>
+              </form>
+            </div>
+            <p class="sr-only t-status" aria-live="polite"></p>
+          </div>
+          <p class="psst" id="psst">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 2v8M6 10h12"/><path d="M12 2a6 6 0 0 1 6 6v2h-6z"/></svg>
+            <span>pssst... the <b>right click</b> menu can give you 30 extra lives</span>
           </p>
-          <a
-            href="https://imad-mahm.github.io/Hangman"
-            target="_blank"
-            class="links"
-            >Try It Out</a
-          >
-          <a
-            href="https://github.com/imad-mahm/Hangman"
-            target="_blank"
-            class="links"
-            >Source Code</a
-          >
+        </div>
+      </section>
+
+      <!-- ================= ABOUT (bento) ================= -->
+      <section class="section" id="about">
+        <div class="container">
+          <header class="section__head">
+            <h2 class="section__title">The short version.</h2>
+            <p class="cmd" aria-hidden="true"><span class="cmd__ps">$</span> cat about.md</p>
+          </header>
+
+          <div class="bento">
+            <article class="tile tile--bio">
+              <div class="bio__head">
+                <img src="assets/img/profile.png" alt="Portrait of Imad Mahmoud" class="avatar" width="72" height="72" loading="lazy" decoding="async" />
+                <div>
+                  <h3 class="bio__name">Imad Mahmoud</h3>
+                  <p class="bio__role">Software engineer · Beirut, Lebanon</p>
+                </div>
+              </div>
+              <p class="bio__lead">
+                I graduated with a B.S. in Computer Science from the Lebanese
+                American University, and I'm now doing an M.S. in Data Science there.
+              </p>
+              <p>
+                Most of what I build is backend-heavy: APIs, data pipelines, and
+                <strong>LLM-based analysis</strong> with the guardrails that make
+                it trustworthy. I've shipped production systems for real
+                clients, from a nonprofit's donation platform to an offline-first
+                point-of-sale app.
+              </p>
+            </article>
+
+            <article class="tile tile--now">
+              <h3 class="tile__title">Currently</h3>
+              <ul class="now-list">
+                <li>
+                  <span class="now-dot now-dot--live" aria-hidden="true"></span>
+                  <div><strong>Cyber Security Intern</strong><span>TabbeqAI · building Al-Rased</span></div>
+                </li>
+                <li>
+                  <span class="now-dot" aria-hidden="true"></span>
+                  <div><strong>M.S. Data Science</strong><span>Lebanese American University</span></div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="tile tile--clock">
+              <h3 class="tile__title">Local time</h3>
+              <p class="clock" id="clock">--:--</p>
+              <p class="tile__sub">Beirut, Lebanon</p>
+            </article>
+
+            <article class="tile tile--edu">
+              <h3 class="tile__title">Education</h3>
+              <dl class="edu">
+                <div><dt>M.S. Data Science</dt><dd>LAU · 2026 – now</dd></div>
+                <div><dt>B.S. Computer Science</dt><dd>LAU · 2023 – 2026 · GPA 3.5</dd></div>
+              </dl>
+            </article>
+
+            <figure class="tile tile--quote">
+              <blockquote><p>Code decides; the model only judges.</p></blockquote>
+              <figcaption>
+                The rule behind Al-Rased's LLM investigation agent: plans run under
+                approval gates and budgets, and code-verified claims stay apart from
+                model hypotheses.
+              </figcaption>
+            </figure>
+
+            <figure class="tile tile--kmeans" aria-label="Animated k-means clustering visualization">
+              <figcaption class="nb-head">
+                <span class="nb-in">In [1]:</span>
+                <code><span class="sx-k">KMeans</span>(n_clusters=<span class="sx-n">3</span>).fit(X)</code>
+                <code class="nb-iter" id="kmeans-iter">iter 0</code>
+              </figcaption>
+              <canvas id="kmeans" aria-hidden="true"></canvas>
+            </figure>
+
+            <article class="tile tile--off">
+              <h3 class="tile__title">Also off the clock</h3>
+              <ul class="off-list">
+                <li><strong>CTF player</strong>: competed in SemiColon's CTF, Lebanon's first (reverse engineering, web exploitation, cryptography).</li>
+                <li>Gym, reading and puzzles when the laptop is closed.</li>
+              </ul>
+            </article>
+
+            <article class="tile tile--rc" id="redcross">
+              <div class="rc__text">
+                <h3 class="rc__title">Off the clock, I'm on an ambulance crew with the Lebanese Red Cross.</h3>
+                <p class="rc__sub">EMS volunteer · emergency response · since March 2026</p>
+                <p class="rc__body">
+                  On shift, I respond to emergency calls with my crew. Between shifts, I build
+                  for the branch:
+                </p>
+                <ul class="rc__list">
+                  <li>
+                    <a href="#projects" data-card="lrc-fundraiser">The fundraiser platform</a> that ran
+                    its dinner: bookings, SMS tickets, QR door check-in and a USD/LBP ledger.
+                  </li>
+                  <li>
+                    <a href="https://github.com/imad-mahm/rc-h-marakez" target="_blank" rel="noopener">A hospital-codes study sheet<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                    that helps new volunteers learn every hospital's call sign and code.
+                  </li>
+                </ul>
+              </div>
+              <svg class="rc__ecg" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+                <path class="rc__ecg-base"></path>
+                <path class="rc__ecg-beat"></path>
+              </svg>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EXPERIENCE (git log) ================= -->
+      <section class="section" id="experience">
+        <div class="container">
+          <header class="section__head">
+            <h2 class="section__title">Where I've shipped.</h2>
+            <p class="cmd" aria-hidden="true"><span class="cmd__ps">$</span> git log --author="imad"</p>
+          </header>
+
+          <div class="gitlog-wrap">
+          <svg class="gitgraph" id="gitgraph" aria-hidden="true"></svg>
+          <ol class="gitlog">
+            <li class="commit">
+              <div class="commit__meta">
+                <p><span class="sx-hash">commit 7f3a9c1</span> <span class="ref">HEAD → main</span></p>
+                <p><span class="t-dim">Date:</span> Sept 2026 – Present · Lebanon</p>
+              </div>
+              <h3 class="commit__title">Cyber Security Intern <span>@ TabbeqAI</span></h3>
+              <p class="commit__msg">
+                Built <strong>Al-Rased</strong>, an OSINT and threat-intelligence platform with
+                LLM-based analysis. Its verification pass caught 22 of 22 seeded errors in
+                AI-written reports.
+              </p>
+              <details class="commit__details">
+                <summary>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                  <span class="show">Show 4 changes</span><span class="hide">Hide changes</span>
+                </summary>
+                <ul class="commit__body">
+                  <li>
+                    About 46k lines of Python (FastAPI), 60 PostgreSQL tables, 52 connectors and
+                    697 tests, deployed as a trial on Oracle Cloud with Docker Compose.
+                  </li>
+                  <li>
+                    Designed an LLM investigation agent where <em>code decides and the model only
+                    judges</em>: approval gates, budgets, prompt-injection defences, and
+                    code-verified claims kept apart from model hypotheses.
+                  </li>
+                  <li>
+                    Built a monitoring pipeline with checkpointed collection, SHA-256 evidence
+                    hashing, change detection, explainable risk scores, and an entity graph
+                    resolved against MITRE ATT&amp;CK, GeoNames and Wikidata.
+                  </li>
+                  <li>
+                    Ran 15 experiments: a verification pass caught 22/22 seeded errors in
+                    AI-written reports; parallel collection with connection pooling cut
+                    collection time by 75%.
+                  </li>
+                </ul>
+              </details>
+              <ul class="tags"><li>python</li><li>fastapi</li><li>postgresql</li><li>llm-agents</li><li>docker</li><li>oracle-cloud</li></ul>
+            </li>
+
+            <li class="commit" data-lane="1" data-branch="merged">
+              <div class="commit__meta">
+                <p><span class="sx-hash">commit c41e08b</span> <span class="ref ref--branch">freelance</span></p>
+                <p><span class="t-dim">Date:</span> June 2026 – Nov 2026 · Remote</p>
+                <p><span class="t-dim">Merge:</span> freelance → main, Nov 2026</p>
+              </div>
+              <h3 class="commit__title">Full-Stack Developer <span>@ L.O.V.E. America Foundation (freelance)</span></h3>
+              <p class="commit__msg">
+                Replaced a nonprofit's WordPress site with a custom Next.js and Express
+                platform for donations and scholarships, then deployed it to production myself.
+              </p>
+              <details class="commit__details">
+                <summary>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                  <span class="show">Show 4 changes</span><span class="hide">Hide changes</span>
+                </summary>
+                <ul class="commit__body">
+                  <li>
+                    Custom Next.js front end and an Express API on a 12-model PostgreSQL schema
+                    (Prisma), with media on Cloudflare R2.
+                  </li>
+                  <li>
+                    PayPal donation flow with hosted card fields, webhook signature verification,
+                    3-D Secure enforcement and rate limiting against card testing.
+                  </li>
+                  <li>
+                    A 9-step scholarship application with validation, save-and-resume, uploads and
+                    PDF generation, plus two role-based admin panels for non-technical staff.
+                  </li>
+                  <li>
+                    Production deploy: Netlify, Render, DNS via Namecheap, GitHub Actions CI and
+                    automatic migrations.
+                  </li>
+                </ul>
+              </details>
+              <ul class="tags"><li>nextjs</li><li>react</li><li>express</li><li>prisma</li><li>postgresql</li><li>paypal</li></ul>
+            </li>
+
+            <li class="commit">
+              <div class="commit__meta">
+                <p><span class="sx-hash">commit 5d2e7a0</span></p>
+                <p><span class="t-dim">Date:</span> June 2025 – Oct 2025 · Beirut</p>
+              </div>
+              <h3 class="commit__title">Network Infrastructure Intern <span>@ LAU IT Department</span></h3>
+              <p class="commit__msg">
+                Kept the university's network running for thousands of users across campus,
+                deploying and configuring the routers, switches and wireless access points behind it.
+              </p>
+              <details class="commit__details">
+                <summary>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                  <span class="show">Show 3 changes</span><span class="hide">Hide changes</span>
+                </summary>
+                <ul class="commit__body">
+                  <li>
+                    Maintained and optimized campus network infrastructure supporting thousands of
+                    users, keeping connectivity and performance stable.
+                  </li>
+                  <li>Deployed and configured routers, switches and wireless access points across campus facilities.</li>
+                  <li>Applied TCP/IP, DHCP and DNS in real wired and wireless environments.</li>
+                </ul>
+              </details>
+              <ul class="tags"><li>networking</li><li>tcp-ip</li><li>dhcp</li><li>dns</li><li>wireless</li></ul>
+            </li>
+
+            <li class="commit commit--root">
+              <div class="commit__meta">
+                <p><span class="sx-hash">commit 0a1b2c3</span> <span class="ref ref--muted">initial commit</span></p>
+                <p><span class="t-dim">Date:</span> Aug 2023</p>
+              </div>
+              <h3 class="commit__title">Started a B.S. in Computer Science <span>@ LAU</span></h3>
+            </li>
+          </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PROJECTS ================= -->
+      <section class="section" id="projects">
+        <div class="container">
+          <header class="section__head">
+            <h2 class="section__title">Selected work.</h2>
+            <p class="cmd" aria-hidden="true"><span class="cmd__ps">$</span> ls ~/projects</p>
+          </header>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter is-active" data-filter="all" aria-pressed="true">--all</button>
+            <button class="filter" data-filter="ai" aria-pressed="false">--ai-data</button>
+            <button class="filter" data-filter="web" aria-pressed="false">--web</button>
+            <button class="filter" data-filter="apps" aria-pressed="false">--apps</button>
+          </div>
+
+          <div class="projects">
+            <article class="project project--featured" data-category="ai">
+              <div class="project__main">
+                <h3>Al-Rased</h3>
+                <p class="project__sub">OSINT &amp; threat-intelligence platform · TabbeqAI</p>
+                <p>
+                  Collects from 52 sources, hashes evidence, detects changes, scores risk
+                  explainably, and runs an LLM investigation agent under approval gates and
+                  prompt-injection defences. The rule: <em>code decides, the model only judges.</em>
+                </p>
+                <ul class="tags"><li>python</li><li>fastapi</li><li>postgresql</li><li>llms</li><li>mitre-att&amp;ck</li><li>docker</li></ul>
+                <div class="project__foot">
+                  <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>al-rased</strong></span>
+                  <span class="lang"><i style="--c: #3572a5"></i>Python</span>
+                </div>
+              </div>
+              <div class="window window--code project__code" aria-label="Project metrics">
+                <div class="window__bar">
+                  <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="window__title">metrics.json</span>
+                </div>
+<pre class="code"><code><span class="ln">{</span>
+<span class="ln">  <span class="sx-p">"loc"</span>: <span class="sx-s">"46k"</span>,</span>
+<span class="ln">  <span class="sx-p">"postgres_tables"</span>: <span class="sx-n">60</span>,</span>
+<span class="ln">  <span class="sx-p">"connectors"</span>: <span class="sx-n">52</span>,</span>
+<span class="ln">  <span class="sx-p">"tests"</span>: <span class="sx-n">697</span>,</span>
+<span class="ln">  <span class="sx-p">"experiments"</span>: <span class="sx-n">15</span>,</span>
+<span class="ln">  <span class="sx-p">"seeded_errors_caught"</span>: <span class="sx-s">"22/22"</span>,</span>
+<span class="ln">  <span class="sx-p">"collection_speedup"</span>: <span class="sx-s">"-75% time"</span></span>
+<span class="ln">}</span></code></pre>
+              </div>
+            </article>
+
+            <article class="project" data-category="web">
+              <h3>L.O.V.E. America Foundation</h3>
+              <p class="project__sub">Freelance · nonprofit platform</p>
+              <p>
+                Full replacement of a WordPress site: Next.js front end, Express API,
+                PCI-safe PayPal donations, and a 9-step scholarship application with
+                admin panels for staff.
+              </p>
+              <ul class="tags"><li>nextjs</li><li>express</li><li>prisma</li><li>postgresql</li><li>cloudflare-r2</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>love-america</strong></span>
+                <span class="project__links"><a href="https://new.loveamericafoundation.org" target="_blank" rel="noopener" class="link">live site<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span>
+              </div>
+            </article>
+
+            <article class="project" data-category="ai">
+              <h3>Shop Lebanese</h3>
+              <p class="project__sub">Personal · directory &amp; crawler</p>
+              <p>
+                Every Lebanese online shop in one place, with product search across all of them.
+                A bot discovers and verifies new shops every ~10 minutes (store-platform detection,
+                a Lebanese-signal score, robots.txt-polite crawling) and syncs their catalogs.
+                Runs for $0 on GitHub Actions and Pages.
+              </p>
+              <ul class="tags"><li>python</li><li>crawling</li><li>common-crawl</li><li>github-actions</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>shop-lebanese</strong></span>
+                <span class="project__links">
+                  <a href="https://imad-mahm.github.io/shop-lebanese/" target="_blank" rel="noopener" class="link">live site<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a href="https://github.com/imad-mahm/shop-lebanese" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                </span>
+              </div>
+            </article>
+
+            <article class="project" data-category="apps">
+              <h3>TopNote</h3>
+              <p class="project__sub">Personal · desktop app</p>
+              <p>
+                An always-on-top Spotify companion for Windows and Linux: live synced lyrics with
+                word-by-word karaoke, translation and romanization in 16 languages, overlay and
+                click-through modes, and themes. The installer is about 4 MB.
+              </p>
+              <ul class="tags"><li>rust</li><li>tauri</li><li>react</li><li>spotify</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>topnote</strong></span>
+                <span class="project__links">
+                  <a href="https://github.com/imad-mahm/TopNote/releases/latest" target="_blank" rel="noopener" class="link">download<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                  <a href="https://github.com/imad-mahm/TopNote" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                </span>
+              </div>
+            </article>
+
+            <article class="project" data-category="web">
+              <h3>Mila Academy</h3>
+              <p class="project__sub">Freelance · sports academy platform</p>
+              <p>
+                Public site and staff dashboard for Mila Football Academy and Mila Basket Academy
+                in Beirut: one Next.js 16 app with Supabase as the backend, an admin CMS and a
+                media gallery.
+              </p>
+              <ul class="tags"><li>nextjs</li><li>supabase</li><li>typescript</li><li>postgresql</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>mila-academy</strong></span>
+                <span class="project__links"><a href="https://github.com/imad-mahm/Mila-Academy" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span>
+              </div>
+            </article>
+
+            <article class="project" data-category="web">
+              <h3>VeriVote</h3>
+              <p class="project__sub">Capstone · secure elections</p>
+              <p>
+                An election platform built around trust: role dashboards for creators, co-admins,
+                verifiers and auditors, a verification pipeline, an audit log, CSRF protection, and
+                voter identity kept separate from ballots.
+              </p>
+              <ul class="tags"><li>php</li><li>mysql</li><li>security</li><li>audit-log</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>verivote</strong></span>
+                <span class="project__links"><a href="https://github.com/imad-mahm/VeriVote" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span>
+              </div>
+            </article>
+
+            <article class="project" data-category="ai">
+              <h3>Automated Shorts Channel</h3>
+              <p class="project__sub">Personal · generative media pipeline</p>
+              <p>
+                Writes, voices, edits and uploads a mythology YouTube Short every day with no human
+                in the loop: Gemini scripts, generated scene images, neural TTS, an FFmpeg Ken Burns
+                edit with burned-in captions, and YouTube API uploads on a GitHub Actions cron.
+              </p>
+              <ul class="tags"><li>python</li><li>gemini</li><li>ffmpeg</li><li>youtube-api</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>shorts-pipeline</strong></span>
+                <span class="project__links"><a href="https://github.com/imad-mahm/Automated-Shorts-Channel" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span>
+              </div>
+            </article>
+
+            <article class="project" data-category="apps">
+              <h3>Arzaya POS</h3>
+              <p class="project__sub">Freelance · desktop point-of-sale</p>
+              <p>
+                Offline-first English/Arabic POS for a cleaning products brand:
+                append-only stock and ledger records, integer USD/LBP money, and
+                spreadsheet import.
+              </p>
+              <ul class="tags"><li>typescript</li><li>electron</li><li>sqlite</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>arzaya-pos</strong></span>
+                <span class="lang"><i style="--c: #3178c6"></i>TypeScript</span>
+              </div>
+            </article>
+
+            <article class="project" data-category="web">
+              <h3>Fundraising Event Platform</h3>
+              <p class="project__sub">Volunteer · Lebanese Red Cross</p>
+              <p>
+                Ticketing and finance app for a branch fundraiser dinner: bookings, QR door
+                check-in, SMS tickets, a USD/LBP ledger, and tests for concurrent payment races.
+              </p>
+              <ul class="tags"><li>hono</li><li>cloudflare-d1</li><li>javascript</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>lrc-fundraiser</strong></span>
+                <span class="lang"><i style="--c: #f1e05a"></i>JavaScript</span>
+              </div>
+            </article>
+
+            <article class="project" data-category="ai">
+              <h3>Strategy Backtester &amp; Trading Bot</h3>
+              <p class="project__sub">Personal · quant</p>
+              <p>
+                A backtester that bakes in fees, slippage and lookahead checks so results stay
+                honest, plus a live bot with test-verified no-lookahead execution, crash-safe state
+                and restart recovery. Runs on systemd or GitHub Actions.
+              </p>
+              <ul class="tags"><li>python</li><li>backtesting</li><li>github-actions</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>trading-bot</strong></span>
+                <span class="project__links"><a href="https://github.com/imad-mahm/Trading-Bot" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span>
+              </div>
+            </article>
+
+            <article class="project" data-category="web">
+              <h3>LEMS</h3>
+              <p class="project__sub">University team project · LAU events</p>
+              <p>
+                The LAU Event Management System: Outlook sign-in limited to LAU accounts, club and
+                event management, reviews, feedback, notifications and livestreams. Built with a teammate.
+              </p>
+              <ul class="tags"><li>php</li><li>oauth</li><li>mysql</li></ul>
+              <div class="project__foot">
+                <span class="project__path"><span class="folder" aria-hidden="true"></span>~/projects/<strong>lems</strong></span>
+                <span class="project__links">
+                  <a href="https://github.com/imad-mahm/LEMS-full" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <div class="more" id="more-projects">
+            <header class="more__head">
+              <h3 class="more__title">More on GitHub</h3>
+              <p class="cmd" aria-hidden="true"><span class="cmd__ps">$</span> ls -l ~/projects/more</p>
+            </header>
+            <ul class="more__list">
+              <li class="more__row" data-category="web">
+                <span class="more__name"><span class="folder" aria-hidden="true"></span>reel-good-picks</span>
+                <span class="more__desc">Movie discovery site: trending and top-rated lists, swipe picks and a personal watchlist. Team project.</span>
+                <span class="lang"><i style="--c: #4f5d95"></i>PHP</span>
+                <a href="https://github.com/imad-mahm/ReelGoodPicks" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </li>
+              <li class="more__row" data-category="web">
+                <span class="more__name"><span class="folder" aria-hidden="true"></span>lrc-hospital-codes</span>
+                <span class="more__desc">A revision sheet of hospital names, call signs and codes for Lebanese Red Cross volunteers.</span>
+                <span class="lang"><i style="--c: #e34c26"></i>HTML</span>
+                <a href="https://github.com/imad-mahm/rc-h-marakez" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </li>
+              <li class="more__row" data-category="apps">
+                <span class="more__name"><span class="folder" aria-hidden="true"></span>unity-split-game</span>
+                <span class="more__desc">A Split-inspired game with dialogue, audio and multiple scenes. Team project in Unity.</span>
+                <span class="lang"><i style="--c: #178600"></i>C#</span>
+                <a href="https://github.com/imad-mahm/Game-Project" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </li>
+              <li class="more__row" data-category="apps">
+                <span class="more__name"><span class="folder" aria-hidden="true"></span>unity-group-game</span>
+                <span class="more__desc">A second Unity game built as a three-person team assignment.</span>
+                <span class="lang"><i style="--c: #178600"></i>C#</span>
+                <a href="https://github.com/imad-mahm/Game-Assignment-2" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </li>
+              <li class="more__row" data-category="ai">
+                <span class="more__name"><span class="folder" aria-hidden="true"></span>cedar-elegance-db</span>
+                <span class="more__desc">Database design and documentation: SQL schema, sample data and test queries.</span>
+                <span class="lang"><i style="--c: #e38c00"></i>SQL</span>
+                <a href="https://github.com/imad-mahm/CedarEleganceDatabase" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </li>
+              <li class="more__row" data-category="web">
+                <span class="more__name"><span class="folder" aria-hidden="true"></span>infrared-site</span>
+                <span class="more__desc">Site for Infrared Technologies, a freelance web design studio, built around a 3D corridor scroll.</span>
+                <span class="lang"><i style="--c: #f1e05a"></i>JavaScript</span>
+                <a href="https://github.com/imad-mahm/Infrared-Portfolio" target="_blank" rel="noopener" class="link link--muted">source<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </li>
+            </ul>
+          </div>
+          <p class="projects__empty" id="projects-status" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ================= GRAPH ================= -->
+      <section class="section" id="graph">
+        <div class="container">
+          <header class="section__head">
+            <h2 class="section__title">How it connects.</h2>
+            <p class="cmd" aria-hidden="true"><span class="cmd__ps">$</span> graph ~ --depth 2</p>
+          </header>
+          <div class="graph">
+            <div class="graph__canvas">
+              <svg class="graph__svg" id="graph-svg" role="group" aria-label="Graph linking where I've worked, what I built there, and the tools each project used. Use Tab to move between nodes and Enter to open one."></svg>
+              <ul class="graph__legend" aria-hidden="true">
+                <li><i class="lg lg--me"></i>me</li>
+                <li><i class="lg lg--ctx"></i>where</li>
+                <li><i class="lg lg--proj"></i>project</li>
+                <li><i class="lg lg--tool"></i>tool</li>
+              </ul>
+            </div>
+            <aside class="graph__panel" id="graph-panel" aria-live="polite">
+              <p class="graph__hint">
+                Every role, project and tool is a node. Hover to trace connections, drag to
+                rearrange, and click a node to open it.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STACK ================= -->
+      <section class="section" id="stack">
+        <div class="container">
+          <header class="section__head">
+            <h2 class="section__title">The toolbox.</h2>
+            <p class="cmd" aria-hidden="true"><span class="cmd__ps">$</span> cat stack.json</p>
+          </header>
+
+          <div class="window window--code stack">
+            <div class="window__bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="tab">stack.json</span>
+            </div>
+<pre class="code code--numbered"><code><span class="ln">{</span>
+<span class="ln">  <span class="sx-p">"languages"</span>: [<span class="sx-s">"Python"</span>, <span class="sx-s">"TypeScript"</span>, <span class="sx-s">"JavaScript"</span>, <span class="sx-s">"SQL"</span>, <span class="sx-s">"Java"</span>, <span class="sx-s">"C#"</span>, <span class="sx-s">"PHP"</span>, <span class="sx-s">"Rust"</span>, <span class="sx-s">"Bash"</span>],</span>
+<span class="ln">  <span class="sx-p">"frontend"</span>: [<span class="sx-s">"React"</span>, <span class="sx-s">"Next.js"</span>, <span class="sx-s">"Tailwind"</span>, <span class="sx-s">"Electron"</span>, <span class="sx-s">"Tauri"</span>],</span>
+<span class="ln">  <span class="sx-p">"backend"</span>: [<span class="sx-s">"FastAPI"</span>, <span class="sx-s">"Node.js"</span>, <span class="sx-s">"Express"</span>, <span class="sx-s">"Hono"</span>, <span class="sx-s">"Spring Boot"</span>, <span class="sx-s">".NET"</span>, <span class="sx-s">"REST APIs"</span>],</span>
+<span class="ln">  <span class="sx-p">"data"</span>: [<span class="sx-s">"PostgreSQL"</span>, <span class="sx-s">"SQLite"</span>, <span class="sx-s">"MySQL"</span>, <span class="sx-s">"Prisma"</span>, <span class="sx-s">"Supabase"</span>],</span>
+<span class="ln">  <span class="sx-p">"ai"</span>: {</span>
+<span class="ln">    <span class="sx-p">"llms"</span>: [<span class="sx-s">"OpenAI"</span>, <span class="sx-s">"Gemini"</span>, <span class="sx-s">"Claude"</span>],</span>
+<span class="ln">    <span class="sx-p">"practice"</span>: [<span class="sx-s">"agents"</span>, <span class="sx-s">"prompt-injection defence"</span>],</span>
+<span class="ln">    <span class="sx-p">"vision_nlp"</span>: [<span class="sx-s">"GLiNER"</span>, <span class="sx-s">"OpenCV"</span>, <span class="sx-s">"EasyOCR"</span>]</span>
+<span class="ln">  },</span>
+<span class="ln">  <span class="sx-p">"devops"</span>: [<span class="sx-s">"Docker"</span>, <span class="sx-s">"GitHub Actions"</span>, <span class="sx-s">"Linux"</span>, <span class="sx-s">"Cloudflare"</span>, <span class="sx-s">"Render"</span>, <span class="sx-s">"Netlify"</span>, <span class="sx-s">"DNS"</span>],</span>
+<span class="ln">  <span class="sx-p">"networking"</span>: [<span class="sx-s">"TCP/IP"</span>, <span class="sx-s">"DHCP"</span>, <span class="sx-s">"DNS"</span>, <span class="sx-s">"routers"</span>, <span class="sx-s">"switches"</span>, <span class="sx-s">"wireless APs"</span>],</span>
+<span class="ln">  <span class="sx-p">"media_games"</span>: [<span class="sx-s">"FFmpeg"</span>, <span class="sx-s">"Unity (C#)"</span>],</span>
+<span class="ln">  <span class="sx-p">"testing"</span>: [<span class="sx-s">"pytest"</span>, <span class="sx-s">"Vitest"</span>, <span class="sx-s">"Playwright"</span>],</span>
+<span class="ln">  <span class="sx-p">"principle"</span>: <span class="sx-s">"test and measure before calling it done"</span></span>
+<span class="ln">}</span></code></pre>
+          </div>
+
+          <div class="langs" id="langs">
+            <div class="langs__head">
+              <h3 class="langs__title">What my public repos are made of</h3>
+              <p class="cmd" aria-hidden="true"><span class="cmd__ps">$</span> gh api users/imad-mahm/repos | linguist</p>
+            </div>
+            <div class="langs__bar" id="langs-bar"></div>
+            <ul class="langs__legend" id="langs-legend"></ul>
+            <p class="langs__note" id="langs-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section class="section contact" id="contact">
+        <div class="container contact__inner">
+          <header class="contact__head">
+            <h2 class="contact__title">Let's build something.</h2>
+            <p class="contact__lead">
+              Have a project in mind, or want to talk systems and data?
+              My inbox is open.
+            </p>
+          </header>
+
+          <div class="window contact__card">
+            <div class="window__bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window__title">contact.sh</span>
+            </div>
+            <ul class="contact__list">
+              <li>
+                <span class="flag">--email</span>
+                <a href="mailto:imadmahm333@gmail.com">imadmahm333@gmail.com</a>
+                <button class="copy" data-copy="imadmahm333@gmail.com" aria-label="Copy email address">copy</button>
+              </li>
+              <li>
+                <span class="flag">--phone</span>
+                <a href="tel:+96171319531">+961 71 319 531</a>
+                <button class="copy" data-copy="+96171319531" aria-label="Copy phone number">copy</button>
+              </li>
+              <li>
+                <span class="flag">--github</span>
+                <a href="https://github.com/imad-mahm" target="_blank" rel="noopener">github.com/imad-mahm<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              </li>
+              <li>
+                <span class="flag">--resume</span>
+                <a href="resume_swe.pdf" download="Imad-Mahmoud-Resume.pdf">Imad-Mahmoud-Resume.pdf<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact__cta">
+            <a class="btn btn--primary btn--lg" href="mailto:imadmahm333@gmail.com">Say hello</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER (status bar) ================= -->
+    <footer class="statusbar">
+      <div class="container statusbar__inner">
+        <div class="statusbar__group">
+          <span class="sb-item sb-item--accent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-5 3.5-9.5 6"/></svg>
+            main
+          </span>
+          <span class="sb-item">© <span id="year"></span> Imad Mahmoud</span>
+        </div>
+        <div class="statusbar__group">
+          <span class="sb-item sb-hide-sm" id="sb-path">~</span>
+          <span class="sb-item sb-hide-sm" id="sb-pos">Ln 1, Col 1</span>
+          <span class="sb-item" id="sb-clock">Beirut --:--</span>
+          <span class="sb-item sb-hide-sm">UTF-8</span>
+          <span class="sb-item sb-hide-sm">HTML · CSS · JS</span>
+          <a class="sb-item" href="legacy/index.html">legacy/<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>
-    </section>
-    <script src="portfolio.js"></script>
+    </footer>
+
+    <!-- ================= POPUP TERMINAL ================= -->
+    <dialog class="term-dialog" id="term-dialog" aria-label="Terminal">
+      <div class="window terminal terminal--popup" id="terminal-pop">
+        <div class="window__bar">
+          <span class="traffic"><button class="traffic__close" id="term-close" aria-label="Close terminal"></button><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
+          <span class="window__title">imad@beirut: ~</span>
+          <span class="window__hint"><kbd>esc</kbd> to close</span>
+        </div>
+        <div class="terminal__body">
+          <div class="t-out"></div>
+          <form class="terminal__input" autocomplete="off">
+            <label for="terminal-cmd-pop" class="t-ps"></label>
+            <span class="t-field"><span class="t-before"></span><span class="t-cursor"> </span><span class="t-after"></span><input id="terminal-cmd-pop" class="t-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Terminal command. Type help for a list of commands, Escape to close." /></span>
+          </form>
+        </div>
+        <p class="sr-only t-status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <!-- ================= COMMAND PALETTE ================= -->
+    <dialog class="palette" id="palette" aria-label="Command palette">
+      <div class="palette__search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="palette-input" type="text" placeholder="Search this page or type a command…" autocomplete="off" spellcheck="false"
+          role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" />
+        <kbd class="kbd">esc</kbd>
+      </div>
+      <ul class="palette__list" id="palette-list" role="listbox" aria-label="Commands"></ul>
+      <div class="palette__foot">
+        <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+        <span><kbd class="kbd">↵</kbd> select</span>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/secrets.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/graph.js"></script>
   </body>
 </html>
