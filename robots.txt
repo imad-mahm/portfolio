@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /features.md
+
+Sitemap: https://imadmahmoud.dev/sitemap.xml

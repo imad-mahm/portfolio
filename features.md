@@ -521,4 +521,6 @@ Every animation below is **switched off or made instant** for visitors who ask t
 | `Imad Mahmoud CV.pdf` | Résumé (downloaded as `Imad-Mahmoud-Resume.pdf`) |
 | `assets/img/profile.png` | Portrait |
 | `legacy/` | The previous portfolio, kept intact and linked from the status bar |
+| `404.html`, `favicon.svg` | Not-found page; tab and search-result icon |
+| `CNAME`, `robots.txt`, `sitemap.xml` | Custom domain and search-engine files |
 | `.impeccable/` | Local design-tool state (git-ignored) |
