@@ -950,10 +950,11 @@ section[tabindex="-1"]:focus {
 }
 .avatar {
   flex-shrink: 0;
-  width: 72px;
-  height: 72px;
+  width: clamp(88px, 16vw, 132px);
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: 12px;
   border: 1px solid var(--border-strong);
 }
 .bio__name {
